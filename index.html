@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emma 🦋</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#101827;
+font-family:Arial,sans-serif;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+
+.box{
+
+background:#1f2937;
+border-radius:30px;
+padding:35px 25px;
+width:95%;
+max-width:600px;
+
+box-shadow:0 0 30px rgba(255,255,255,.1);
+
+}
+
+
+h1{
+font-size:45px;
+color:#ffb6c1;
+}
+
+
+h2{
+color:#ffb6c1;
+}
+
+
+p{
+
+font-size:21px;
+line-height:1.8;
+
+}
+
+
+.emoji{
+
+font-size:80px;
+
+}
+
+
+button{
+
+border:none;
+border-radius:30px;
+padding:15px 30px;
+margin:10px;
+
+font-size:20px;
+cursor:pointer;
+
+}
+
+
+.yes{
+background:#ff9db5;
+}
+
+
+.no{
+background:#cccccc;
+}
+
+
+#game{
+
+margin-top:20px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+<h1>Emma 🦋</h1>
+
+
+<div id="game">
+
+
+<div class="emoji">
+🐼
+</div>
+
+
+<h2>
+Pieni tehtävä sinulle 😄
+</h2>
+
+
+<p>
+
+Hei Emma 🦋
+
+<br><br>
+
+Tein tämän pienen sivun vain saadakseni sinut ehkä hymyilemään.
+
+<br><br>
+
+Oletko valmis aloittamaan?
+
+</p>
+
+
+<button class="yes" onclick="start()">
+Aloita ✨
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let step=0;
+
+
+function start(){
+
+step=1;
+
+showQuestion();
+
+}
+
+
+
+function showQuestion(){
+
+
+let game=document.getElementById("game");
+
+
+if(step==1){
+
+
+game.innerHTML=`
+
+<div class="emoji">🐼</div>
+
+<h2>
+Ensimmäinen kysymys 😄
+</h2>
+
+<p>
+Annatko minulle anteeksi?
+<br><br>
+Älä huoli... panda odottaa vastausta 🐼😂
+</p>
+
+<button class="yes" onclick="yesAnswer()">
+Kyllä ❤️
+</button>
+
+<button class="no" onclick="noAnswer()">
+Ei 😂
+</button>
+
+`;
+
+}
+
+
+
+else if(step==2){
+
+
+game.innerHTML=`
+
+<div class="emoji">
+😄🦋
+</div>
+
+<h2>
+Toinen tehtävä
+</h2>
+
+<p>
+Hymyilitkö vähän tämän sivun aikana?
+</p>
+
+
+<button class="yes" onclick="next()">
+Kyllä 😁
+</button>
+
+
+<button class="no" onclick="next()">
+En vielä 😐
+</button>
+
+`;
+
+}
+
+
+else if(step==3){
+
+
+game.innerHTML=`
+
+<div class="emoji">
+❤️
+</div>
+
+
+<h2>
+Viimeinen kysymys
+</h2>
+
+
+<p>
+
+Mikä on tärkeämpää?
+
+<br><br>
+
+Olla aina oikeassa
+
+<br>
+
+vai
+
+<br>
+
+ymmärtää toista ihmistä?
+
+</p>
+
+
+<button class="yes" onclick="next()">
+Ymmärtää toista ❤️
+</button>
+
+
+`;
+
+}
+
+
+else if(step==4){
+
+
+game.innerHTML=`
+
+<div class="emoji">
+🦋❤️
+</div>
+
+
+<h2>
+Pieni viesti Emmalle
+</h2>
+
+
+<p>
+
+
+Haluan pyytää anteeksi.
+
+<br><br>
+
+Joskus en ymmärtänyt sinua niin hyvin kuin olisi pitänyt.
+
+<br><br>
+
+En halua painostaa sinua tai muuttaa sinua.
+
+<br><br>
+
+Haluan vain sanoa, että arvostan sinua ihmisenä.
+
+<br><br>
+
+Kiitos kaikista hyvistä hetkistä ja sanoista.
+
+<br><br>
+
+Tämän sivun ainoa tarkoitus oli saada sinut hymyilemään edes vähän. 🦋
+
+
+</p>
+
+
+<div class="emoji">
+🐼✨
+</div>
+
+
+<h2>
+Tehtävä suoritettu 😄
+</h2>
+
+
+`;
+
+}
+
+
+}
+
+
+
+function yesAnswer(){
+
+step=2;
+showQuestion();
+
+}
+
+
+
+function noAnswer(){
+
+
+document.getElementById("game").innerHTML=`
+
+<div class="emoji">
+🐼😂
+</div>
+
+
+<h2>
+Virhe havaittu!
+</h2>
+
+
+<p>
+
+Emma valitsi vaihtoehdon "Ei"...
+
+<br><br>
+
+Mutta järjestelmä ilmoittaa:
+
+<br><br>
+
+"Anteeksiantoa ei voi hylätä tällä kertaa" 🤖😂
+
+<br><br>
+
+Yritä uudelleen 🦋
+
+</p>
+
+
+<button class="yes" onclick="start()">
+
+Takaisin ❤️
+
+</button>
+
+
+`;
+
+}
+
+
+
+function next(){
+
+step++;
+
+showQuestion();
+
+}
+
+
+
+</script>
+
+
+</body>
+
+  </html>
